@@ -1,0 +1,558 @@
+.upload-form-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Drag and Drop Zone */
+.upload-drop-zone {
+  background: rgba(130, 166, 251, 0.05);
+  border: 2px dashed rgba(130, 166, 251, 0.3);
+  border-radius: 16px;
+  padding: 60px 40px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.upload-drop-zone:hover {
+  background: rgba(130, 166, 251, 0.08);
+  border-color: var(--primary);
+}
+
+.upload-drop-zone.drag-active {
+  background: rgba(130, 166, 251, 0.12);
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+
+.file-input {
+  display: none;
+}
+
+.upload-label {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.upload-icon {
+  color: var(--primary);
+  transition: all 0.3s ease;
+}
+
+.upload-drop-zone:hover .upload-icon {
+  transform: translateY(-5px);
+  color: var(--accent);
+}
+
+.upload-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upload-primary {
+  font-size: 1.2rem;
+  color: var(--text);
+  font-weight: 600;
+  margin: 0;
+}
+
+.upload-secondary {
+  font-size: 1rem;
+  color: rgba(230, 240, 254, 0.6);
+  margin: 0;
+}
+
+/* File Info */
+.file-info {
+  margin-top: 30px;
+  background: rgba(130, 166, 251, 0.05);
+  border: 1px solid rgba(130, 166, 251, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  animation: slideUp 0.4s ease;
+}
+
+.file-details {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.file-details svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.file-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.file-name {
+  font-size: 1.05rem;
+  color: var(--text);
+  font-weight: 600;
+  margin: 0;
+  word-break: break-all;
+}
+
+.file-size {
+  font-size: 0.9rem;
+  color: rgba(230, 240, 254, 0.6);
+  margin: 0;
+}
+
+/* Upload Button */
+.upload-button {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.upload-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(130, 166, 251, 0.4);
+}
+
+.upload-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Result Card */
+.result-card {
+  margin-top: 30px;
+  background: rgba(130, 166, 251, 0.05);
+  border: 1px solid rgba(130, 166, 251, 0.2);
+  border-radius: 16px;
+  padding: 32px;
+  animation: slideUp 0.5s ease;
+}
+
+.result-card.success {
+  border-color: rgba(130, 166, 251, 0.4);
+}
+
+.result-card.error {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.result-icon {
+  margin-bottom: 16px;
+}
+
+.success-icon {
+  color: var(--primary);
+}
+
+.error-icon {
+  color: #ef4444;
+}
+
+.result-title {
+  font-size: 1.5rem;
+  color: var(--text);
+  font-weight: 700;
+  margin: 0;
+}
+
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-label {
+  font-size: 0.9rem;
+  color: rgba(230, 240, 254, 0.7);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.result-value {
+  background: rgba(130, 166, 251, 0.1);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: var(--text);
+  word-break: break-all;
+  border: 1px solid rgba(130, 166, 251, 0.2);
+}
+
+.hash-value {
+  background: rgba(174, 50, 248, 0.1);
+  border-color: rgba(174, 50, 248, 0.3);
+}
+
+.warning-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(245, 158, 11, 0.1);
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 3px solid #f59e0b;
+  color: rgba(230, 240, 254, 0.9);
+}
+
+.warning-message svg {
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.status-badge {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.status-enabled,
+.status-disabled {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.status-enabled {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-disabled {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.error-details {
+  text-align: center;
+  color: rgba(230, 240, 254, 0.8);
+  font-size: 1rem;
+}
+
+.error-details p {
+  margin: 0 0 20px 0;
+}
+
+/* Close Button */
+.close-button {
+  margin-top: 24px;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(130, 166, 251, 0.3);
+  width: 100%;
+  max-width: 200px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.close-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(130, 166, 251, 0.4);
+}
+
+.close-button:active {
+  transform: translateY(0);
+}
+
+.close-button.error-close {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.close-button.error-close:hover {
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .upload-form-container {
+    max-width: 700px;
+  }
+
+  .upload-drop-zone {
+    padding: 50px 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .upload-drop-zone {
+    padding: 40px 20px;
+  }
+
+  .upload-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .upload-primary {
+    font-size: 1.1rem;
+  }
+
+  .upload-secondary {
+    font-size: 0.9rem;
+  }
+
+  .file-info {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .upload-button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .result-card {
+    padding: 24px 20px;
+  }
+
+  .result-title {
+    font-size: 1.3rem;
+  }
+
+  .result-label {
+    font-size: 0.85rem;
+  }
+
+  .result-value {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .upload-form-container {
+    padding: 0 10px;
+  }
+
+  .upload-drop-zone {
+    padding: 30px 15px;
+    border-radius: 12px;
+  }
+
+  .upload-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .upload-primary {
+    font-size: 1rem;
+  }
+
+  .upload-secondary {
+    font-size: 0.85rem;
+  }
+
+  .file-info {
+    padding: 20px 16px;
+  }
+
+  .file-details svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .file-name {
+    font-size: 0.9rem;
+  }
+
+  .file-size {
+    font-size: 0.8rem;
+  }
+
+  .upload-button {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
+
+  .upload-button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .result-card {
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  .result-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .result-title {
+    font-size: 1.2rem;
+  }
+
+  .result-label {
+    font-size: 0.8rem;
+  }
+
+  .result-value {
+    font-size: 0.75rem;
+    padding: 8px;
+  }
+
+  .hash-value {
+    word-break: break-all;
+  }
+
+  .close-button {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    max-width: 160px;
+  }
+
+  .warning-message,
+  .status-badge {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+}
+
+/* Extra small devices (iPhone SE, Galaxy Z Fold 5 folded) */
+@media (max-width: 375px) {
+  .upload-form-container {
+    padding: 0 8px;
+  }
+
+  .upload-drop-zone {
+    padding: 25px 12px;
+    border-radius: 10px;
+  }
+
+  .upload-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .upload-primary {
+    font-size: 0.95rem;
+  }
+
+  .upload-secondary {
+    font-size: 0.8rem;
+  }
+
+  .file-info {
+    padding: 16px 12px;
+  }
+
+  .file-details svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .file-name {
+    font-size: 0.85rem;
+  }
+
+  .file-size {
+    font-size: 0.75rem;
+  }
+
+  .upload-button {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+
+  .result-card {
+    padding: 16px 12px;
+    border-radius: 10px;
+  }
+
+  .result-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .result-title {
+    font-size: 1.1rem;
+  }
+
+  .result-label {
+    font-size: 0.75rem;
+  }
+
+  .result-value {
+    font-size: 0.7rem;
+    padding: 6px;
+  }
+
+  .close-button {
+    padding: 9px 20px;
+    font-size: 0.85rem;
+    max-width: 140px;
+  }
+}

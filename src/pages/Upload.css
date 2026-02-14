@@ -1,0 +1,139 @@
+.upload-page {
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(135deg, var(--background) 0%, #020d1f 100%);
+  padding: 40px 20px;
+}
+
+.upload-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.upload-header {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: fadeIn 0.6s ease;
+}
+
+.upload-title {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+}
+
+.upload-description {
+  font-size: 1.2rem;
+  color: rgba(230, 240, 254, 0.7);
+}
+
+.upload-content {
+  animation: slideUp 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Large tablets and displays */
+@media (max-width: 1280px) and (min-width: 1025px) {
+  .upload-container {
+    max-width: 850px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .upload-container {
+    max-width: 800px;
+    padding: 0 20px;
+  }
+
+  .upload-title {
+    font-size: 2.5rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 820px) and (min-width: 769px) {
+  .upload-title {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .upload-page {
+    padding: 30px 15px;
+  }
+
+  .upload-header {
+    margin-bottom: 40px;
+  }
+
+  .upload-title {
+    font-size: 2.2rem;
+  }
+
+  .upload-description {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .upload-page {
+    padding: 20px 10px;
+  }
+
+  .upload-header {
+    margin-bottom: 30px;
+  }
+
+  .upload-title {
+    font-size: 1.8rem;
+  }
+
+  .upload-description {
+    font-size: 0.95rem;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 375px) {
+  .upload-page {
+    padding: 15px 8px;
+  }
+
+  .upload-header {
+    margin-bottom: 25px;
+  }
+
+  .upload-title {
+    font-size: 1.6rem;
+  }
+
+  .upload-description {
+    font-size: 0.9rem;
+  }
+}
+  
+  .upload-card {
+    padding: 32px 24px;
+  }
